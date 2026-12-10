@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor da Terra | Projeto demonstrativo ELNY Tecnologia</title>
+<meta name="description" content="Site demonstrativo de um restaurante fictício, criado pela ELNY Tecnologia.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#B45309">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B45309'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--main:#B45309;--accent:#65A30D;--ink:#0B1020;--soft:#FEF3C7;--hero-bg:linear-gradient(180deg,#FFFBEB,#FFFFFF);--alt-bg:#FFF8EE;--art:radial-gradient(circle at 50% 50%,#FDE68A 0 30%,#F59E0B 31% 36%,transparent 37%),radial-gradient(circle at 78% 22%,#84CC16 0 9%,transparent 10%),radial-gradient(circle at 22% 80%,#DC2626 0 8%,transparent 9%),linear-gradient(135deg,#7C2D12,#B45309);--art2:radial-gradient(circle at 30% 40%,#FCD34D 0 16%,transparent 17%),radial-gradient(circle at 70% 65%,#A3E635 0 13%,transparent 14%),linear-gradient(135deg,#FEF3C7,#FFEDD5)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+h1,h2,h3,.logo{font-family:Manrope,Inter,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-bar{background:#0B1020;color:#E8F1FF;font-size:.85rem;text-align:center;padding:.5rem 1rem}
+.demo-bar a{color:#06B6D4;font-weight:600}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E2E8F0}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font-weight:800;font-size:1.35rem;display:flex;align-items:center;gap:.55rem}
+.logo span.mark{width:36px;height:36px;border-radius:10px;background:var(--main);display:grid;place-items:center;color:#fff;font-size:1rem}
+.menu{display:flex;gap:1.6rem;font-weight:500;color:#475569}
+.menu a:hover{color:var(--main)}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:12px;font-weight:600;border:2px solid transparent;transition:.2s}
+.btn-main{background:var(--main);color:#fff}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--main);color:var(--main)}
+.hero{background:var(--hero-bg);padding:5.5rem 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.eyebrow{color:var(--main);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:.8rem}
+.hero h1{font-size:clamp(2.1rem,4.5vw,3.3rem);margin-bottom:1.1rem}
+.hero p.lead{font-size:1.12rem;color:#475569;margin-bottom:2rem;max-width:34rem}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-art{aspect-ratio:1/1;border-radius:28px;background:var(--art);position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(11,16,32,.12)}
+.hero-art .chip{position:absolute;background:#fff;border-radius:14px;padding:.8rem 1rem;font-weight:600;font-size:.9rem;box-shadow:0 12px 30px rgba(11,16,32,.12);display:flex;align-items:center;gap:.5rem}
+.hero-art .chip i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.c1{top:12%;left:8%}.c2{bottom:14%;right:8%}.c3{bottom:40%;left:14%}
+section{padding:5rem 0}
+.section-head{text-align:center;max-width:40rem;margin:0 auto 3rem}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.8rem}
+.section-head p{color:#64748B}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{border:1px solid #E2E8F0;border-radius:18px;padding:1.8rem;background:#fff;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,16,32,.08)}
+.card .ico{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--main);display:grid;place-items:center;font-weight:800;font-family:Manrope,sans-serif;margin-bottom:1rem}
+.card h3{font-size:1.15rem;margin-bottom:.5rem}
+.card p{color:#64748B;font-size:.96rem}
+.card .price{margin-top:.8rem;color:var(--main);font-weight:700}
+.alt{background:var(--alt-bg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.split h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:1rem}
+.split p{color:#475569;margin-bottom:1rem}
+.checks{list-style:none;display:grid;gap:.7rem;margin-top:1.2rem}
+.checks li{padding-left:1.8rem;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.45rem;width:12px;height:12px;border-radius:4px;background:var(--accent)}
+.panel{aspect-ratio:4/3;border-radius:24px;background:var(--art2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:1.5rem;border:1px solid #E2E8F0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--main);color:#fff;font-weight:700;margin-bottom:.8rem}
+.step h3{font-size:1.02rem;margin-bottom:.3rem}
+.step p{font-size:.92rem;color:#64748B}
+.contact-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;background:var(--ink);color:#fff;border-radius:28px;padding:3rem}
+.contact-box h2{font-size:2rem;margin-bottom:1rem}
+.contact-box p{color:#CBD5E1}
+form{display:grid;gap:.9rem}
+label{font-size:.85rem;color:#CBD5E1;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;padding:.8rem 1rem;border-radius:10px;border:1px solid #334155;background:#111827;color:#fff}
+textarea{min-height:110px;resize:vertical}
+.form-note{font-size:.85rem;color:#06B6D4;min-height:1.2rem}
+footer{padding:2.5rem 0;border-top:1px solid #E2E8F0;color:#64748B;font-size:.9rem}
+footer .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:var(--main);font-weight:600}
+@media (max-width:860px){
+ .menu{display:none}
+ .hero-grid,.split,.contact-box{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .hero{padding:3.5rem 0}
+ .contact-box{padding:2rem}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.nav .btn{display:none}}
+
+</style>
+</head>
+<body>
+<div class="demo-bar">Projeto demonstrativo e fictício criado pela <a href="../../">ELNY Tecnologia</a>. Nenhuma informação desta página se refere a uma empresa real.</div>
+<header>
+ <div class="container nav">
+  <a class="logo" href="#inicio"><span class="mark">T</span>Sabor da Terra</a>
+  <nav class="menu" aria-label="Menu principal">
+   <a href="#servicos">Cardápio</a><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-main" href="#contato">Fazer pedido</a>
+ </div>
+</header>
+<main id="inicio">
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <p class="eyebrow">Comida caseira com ingredientes frescos</p>
+   <h1>O sabor de casa, preparado todos os dias.</h1>
+   <p class="lead">Cardápio em destaque, informações de funcionamento e pedido facilitado para quem quer comer bem sem complicação.</p>
+   <div class="actions"><a class="btn btn-main" href="#contato">Fazer pedido</a><a class="btn btn-ghost" href="#servicos">Ver cardápio</a></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Ilustração decorativa">
+   <div class="chip c1"><i></i>Prato do dia</div>
+   <div class="chip c3"><i></i>Ingredientes frescos</div>
+   <div class="chip c2"><i></i>Pedido facilitado</div>
+  </div>
+ </div>
+</section>
+<section id="servicos">
+ <div class="container">
+  <div class="section-head"><p class="eyebrow">Cardápio</p><h2>Destaques do cardápio</h2><p>Pratos ilustrativos, apenas para demonstração.</p></div>
+  <div class="cards"><article class="card"><div class="ico">PF</div><h3>Prato da casa</h3><p>Arroz, feijão, salada da estação e proteína do dia.</p></article><article class="card"><div class="ico">ES</div><h3>Escondidinho</h3><p>Purê cremoso com recheio caseiro, gratinado no forno.</p></article><article class="card"><div class="ico">SA</div><h3>Salada completa</h3><p>Folhas, legumes assados, grãos e molho da casa.</p></article><article class="card"><div class="ico">MF</div><h3>Marmita fitness</h3><p>Porções equilibradas para a semana, com opções variadas.</p></article><article class="card"><div class="ico">SB</div><h3>Sobremesa do dia</h3><p>Doces caseiros que mudam conforme a estação.</p></article><article class="card"><div class="ico">SC</div><h3>Sucos naturais</h3><p>Frutas da época batidas na hora.</p></article></div>
+ </div>
+</section>
+<section class="alt" id="sobre">
+ <div class="container split">
+  <div class="panel" role="img" aria-label="Ilustração decorativa"></div>
+  <div>
+   <p class="eyebrow">Sobre</p>
+   <h2>Cozinha simples, feita com cuidado</h2>
+   <p>O Sabor da Terra é um restaurante fictício que valoriza receitas caseiras, ingredientes da estação e atendimento acolhedor, no salão ou para levar.</p>
+   <ul class="checks"><li>Cardápio atualizado diariamente</li><li>Opções vegetarianas</li><li>Retirada no balcão e entrega na região</li><li>Encomendas para eventos</li></ul>
+  </div>
+ </div>
+</section>
+<section id="como">
+ <div class="container">
+  <div class="section-head"><p class="eyebrow">Como funciona</p><h2>Pedir é rápido</h2></div>
+  <div class="steps"><div class="step"><h3>Escolha</h3><p>Veja o cardápio do dia.</p></div><div class="step"><h3>Peça</h3><p>Envie seu pedido pelo formulário.</p></div><div class="step"><h3>Confirme</h3><p>Receba a confirmação do pedido.</p></div><div class="step"><h3>Aproveite</h3><p>Retire no balcão ou receba em casa.</p></div></div>
+ </div>
+</section>
+<section id="contato">
+ <div class="container contact-box">
+  <div>
+   <p class="eyebrow" style="color:var(--accent)">Contato</p>
+   <h2>Faça seu pedido ou encomenda</h2>
+   <p>Envie o que deseja e a equipe confirma disponibilidade e horário de retirada ou entrega.</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Formulário demonstrativo: nenhuma mensagem foi enviada.';">
+   <label>Nome<input type="text" placeholder="Seu nome" required></label>
+   <label>Tipo de pedido<select><option>Retirada no balcão</option><option>Entrega</option><option>Encomenda para evento</option></select></label>
+   <label>Mensagem<textarea placeholder="Quais pratos e quantidades?"></textarea></label>
+   <button class="btn btn-main" type="submit">Enviar pedido</button>
+   <p class="form-note" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="container">
+  <span>Sabor da Terra · marca fictícia para demonstração</span>
+  <span>Site desenvolvido por <a href="../../">ELNY Tecnologia</a></span>
+ </div>
+</footer>
+</body>
+</html>
