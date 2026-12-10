@@ -209,10 +209,11 @@
       background: linear-gradient(135deg, #dbeafe, #fff);
       position: relative; overflow: hidden;
     }
-    .project-img::after {
-      content: ""; position: absolute; inset: 24px 18px auto; height: 70%;
-      background: #fff; border-radius: 10px; box-shadow: var(--shadow);
+    .project-img img {
+      position: absolute; top: 20px; left: 18px; width: calc(100% - 36px); height: auto;
+      border-radius: 10px; box-shadow: var(--shadow); transition: transform .3s ease;
     }
+    .card:hover .project-img img { transform: translateY(-4px); }
     .p2 { background: linear-gradient(135deg, #e0f2fe, #f8fafc); }
     .p3 { background: linear-gradient(135deg, #ccfbf1, #f8fafc); }
     .tag { font-size: 12px; color: var(--blue); font-weight: 600; }
@@ -422,7 +423,7 @@
         </div>
         <div class="cards-3">
           <article class="card">
-            <div class="project-img" role="img" aria-label="Prévia demonstrativa do site institucional Clínica Saúde+"></div>
+            <div class="project-img"><img src="img/thumb-clinica-saude.webp" alt="Prévia do site demonstrativo Clínica Saúde+" width="600" height="375" loading="lazy"></div>
             <p class="tag">Site institucional</p>
             <h3>Clínica Saúde+</h3>
             <p>Presença digital clara para uma clínica, com foco em confiança, agendamento e informação.</p>
@@ -430,7 +431,7 @@
             <a class="link" href="demos/clinica-saude/" target="_blank" rel="noopener">Visualizar o projeto →</a>
           </article>
           <article class="card">
-            <div class="project-img p2" role="img" aria-label="Prévia demonstrativa do site institucional Construtora Horizonte"></div>
+            <div class="project-img p2"><img src="img/thumb-construtora-horizonte.webp" alt="Prévia do site demonstrativo Construtora Horizonte" width="600" height="375" loading="lazy"></div>
             <p class="tag">Site institucional</p>
             <h3>Construtora Horizonte</h3>
             <p>Interface sóbria para apresentar empreendimentos, diferenciais e contato comercial.</p>
@@ -438,7 +439,7 @@
             <a class="link" href="demos/construtora-horizonte/" target="_blank" rel="noopener">Visualizar o projeto →</a>
           </article>
           <article class="card">
-            <div class="project-img p3" role="img" aria-label="Prévia demonstrativa do site institucional Sabor da Terra"></div>
+            <div class="project-img p3"><img src="img/thumb-sabor-da-terra.webp" alt="Prévia do site demonstrativo Sabor da Terra" width="600" height="375" loading="lazy"></div>
             <p class="tag">Site institucional</p>
             <h3>Sabor da Terra</h3>
             <p>Identidade acolhedora para um negócio gastronômico, com destaque para cardápio e conversão.</p>
