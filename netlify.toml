@@ -1,0 +1,3 @@
+# Publica a pasta ELNY na raiz do site (elny-tech.netlify.app)
+[build]
+  publish = "ELNY"
